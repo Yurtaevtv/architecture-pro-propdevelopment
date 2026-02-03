@@ -1,0 +1,18 @@
+# sales-developer-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sales-devops
+  namespace: sales
+rules:
+  # Доступ к сервисам продаж
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "secrets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+    resourceNames:
+      - "showcase-sales"  # Витрина продаж
+      - "client-mart-estate-app"
+      - "client-mart-app"
+      - "client-tour-app"
+      - "client-crm-app"
+      - "auth-service-1"

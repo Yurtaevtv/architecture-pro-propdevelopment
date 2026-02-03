@@ -1,0 +1,17 @@
+# sales-developer-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-devops
+  namespace: tenants
+rules:
+  # Доступ к сервисам продаж
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "secrets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+    resourceNames:
+      - "vitrina-tenants"  # Витрина сервисов для собственников
+      - "tenant-core-app"
+      - "crm-tenants"  # CRM собственников
+      - "intercom-api"
+      - "barrier-api"

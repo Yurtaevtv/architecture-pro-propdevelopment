@@ -1,0 +1,26 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: gkhostpath
+spec:
+  crd:
+    spec:
+      names:
+        kind: GKHostPath
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            message:
+              type: string
+              default: "hostPath volumes are not allowed"
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package gkhostpath
+
+        violation[{"msg": msg}] {
+            volume := input.review.object.spec.volumes[_]
+            volume.hostPath
+            msg := sprintf("hostPath volumes are prohibited. Volume '%v' uses hostPath", [volume.name])
+        }

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: admin-back-end-pod
+  namespace: sales
+  labels:
+    app: admin-back-end
+spec:
+  containers:
+  - name: admin-back-end
+    image: nginx:alpine
+    ports:
+    - containerPort: 80

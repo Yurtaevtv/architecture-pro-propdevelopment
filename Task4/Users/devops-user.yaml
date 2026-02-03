@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: devops
+  namespace: users
+  labels:
+    company: prop-development

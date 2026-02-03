@@ -1,0 +1,11 @@
+
+# db-admin-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: db-admin
+rules:
+  # StatefulSets для баз данных
+  - apiGroups: ["apps"]
+    resources: ["statefulsets", "persistentvolumeclaims", "postgresclusters"]
+    verbs: ["*"]

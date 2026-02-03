@@ -1,0 +1,32 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: gkrequirenonroot
+spec:
+  crd:
+    spec:
+      names:
+        kind: GKRequireNonRoot
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            message:
+              type: string
+              default: "Containers must run as non-root user"
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package gkrequirenonroot
+
+        violation[{"msg": msg}] {
+            container := input.review.object.spec.containers[_]
+            container.securityContext.runAsNonRoot
+            msg := sprintf("Container '%v' must have runAsNonRoot: true", [container.name])
+        }
+
+        violation[{"msg": msg}] {
+            container := input.review.object.spec.initContainers[_]
+            container.securityContext.runAsNonRoot
+            msg := sprintf("Init container '%v' must have runAsNonRoot: true", [container.name])
+        }

@@ -1,0 +1,14 @@
+# nohostpath-constraint.yaml
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: GKHostPath
+metadata:
+  name: no-hostpath-volumes-constraint
+spec:
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    namespaces:
+      - "audit-zone"
+  parameters:
+    message: "hostPath volumes are not allowed in audit-zone namespace"

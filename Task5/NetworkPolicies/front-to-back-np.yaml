@@ -1,0 +1,44 @@
+# front-to-back-strict.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: front-to-back-strict
+  namespace: sales
+spec:
+  podSelector:
+    matchLabels:
+      app: back-end
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: front-end
+      ports:
+      - port: 80
+        protocol: TCP
+  egress:
+    # 1. К front-end (для ответов)
+    - to:
+      - podSelector:
+          matchLabels:
+            app: front-end
+      ports:
+      - port: 80
+        protocol: TCP
+    
+    # 2. DNS (и указываем КУДА можно ходить за DNS)
+    - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+      ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP

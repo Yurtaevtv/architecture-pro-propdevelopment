@@ -1,0 +1,79 @@
+# namespaces.yaml
+apiVersion: v1
+kind: NamespaceList
+items:
+  # Домен продаж
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: sales
+      labels:
+        company: prop-development
+
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: sales-data
+      labels:
+        company: prop-development
+  
+  # Домен собственников
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: tenants
+      labels:
+        company: prop-development
+
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: tenants-data
+      labels:
+        company: prop-development
+  
+  # Домен финансов
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: finance
+      labels:
+        company: prop-development
+  
+  # Домен интеграций
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: integrations
+      labels:
+        company: prop-development
+  
+  # Системные namespace
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: monitoring
+      labels:
+        company: prop-development
+
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: logging
+      labels:
+        company: prop-development
+
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: security
+      labels:
+        company: prop-development
+
+
+  - apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: users
+      labels:
+        company: prop-development
