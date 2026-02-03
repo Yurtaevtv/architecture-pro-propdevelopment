@@ -1,0 +1,12 @@
+# nonroot-constraint.yaml
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: GKRequireNonRoot
+metadata:
+  name: require-non-root-constraint
+spec:
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    namespaces:
+      - "audit-zone"

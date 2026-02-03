@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: db-administrating
+  namespace: security
+subjects:
+- kind: ServiceAccount
+  name: admin
+  namespace: users
+roleRef:
+  kind: ClusterRole
+  name: db-admin
+  apiGroup: rbac.authorization.k8s.io 

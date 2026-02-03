@@ -1,0 +1,13 @@
+# sales-developer-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: finance-developer
+  namespace: finance
+rules:
+  # Доступ к сервисам продаж
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch"]
+    resourceNames:
+      - "accountant-service-1"

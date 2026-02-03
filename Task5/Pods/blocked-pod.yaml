@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: blocked-api-pod
+  namespace: sales
+  labels:
+    app: blocked-api
+spec:
+  containers:
+  - name: blocked-api
+    image: nginx:alpine
+    ports:
+    - containerPort: 80

@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sales-devopsing
+  namespace: sales
+subjects:
+- kind: ServiceAccount
+  name: devops
+  namespace: users
+roleRef:
+  kind: Role
+  name: sales-devops
+  apiGroup: rbac.authorization.k8s.io 

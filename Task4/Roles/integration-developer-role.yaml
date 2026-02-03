@@ -1,0 +1,14 @@
+# sales-developer-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: integration-developer
+  namespace: integrations
+rules:
+  # Доступ к сервисам продаж
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch"]
+    resourceNames:
+      - "intercom-api"
+      - "barrier-api"

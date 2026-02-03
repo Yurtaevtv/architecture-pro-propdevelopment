@@ -1,0 +1,12 @@
+# privileged-constraint.yaml
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: GKPrivileged
+metadata:
+  name: no-privileged-containers
+spec:
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    namespaces:
+      - "audit-zone"
